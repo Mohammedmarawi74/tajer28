@@ -1,0 +1,7 @@
+{
+  "name": "Radar Al-Mustathmir - Visual Carousel Builder",
+  "description": "منصة احترافية لبناء كاروسيل التحول البصري للمستثمرين، تدعم الذكاء الاصطناعي لتوليد الصور والتحكم الكامل في التصميم.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
