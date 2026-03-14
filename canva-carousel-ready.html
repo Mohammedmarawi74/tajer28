@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التاجر الرقمي - كاروسيل كانفا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@300;400;500;700&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563EB;
+      --bg: #FFFFFF;
+      --bg-alt: #F8FAFC;
+      --headline: #0F172A;
+      --body: #4B5563;
+      --mint: #10B981;
+      --purple: #A855F7;
+      --orange: #F97316;
+      --radius: 35px;
+      --shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg-alt);
+      padding: 60px;
+      direction: rtl;
+      color: var(--body);
+    }
+
+    .header-section {
+      max-width: 1080px;
+      margin: 0 auto 60px;
+      text-align: center;
+    }
+
+    .header-section h1 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--headline);
+      margin-bottom: 8px;
+    }
+
+    .header-section p {
+      font-size: 18px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .slides-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 100px;
+    }
+
+    .slide {
+      width: 1080px;
+      height: 1080px;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto;
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.08);
+      border-radius: 8px; /* For preview; Canva will be borderless */
+    }
+
+    .gradient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .gradient-orb-1 {
+      width: 600px;
+      height: 600px;
+      top: -150px;
+      right: -150px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, rgba(37, 99, 235, 0) 70%);
+    }
+
+    .gradient-orb-2 {
+      width: 600px;
+      height: 600px;
+      bottom: -150px;
+      left: -150px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, rgba(124, 58, 237, 0) 70%);
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      padding: 80px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--primary) 0%, #7C3AED 100%);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+    }
+
+    .logo-text {
+      font-family: 'Cairo', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--headline);
+    }
+
+    .tag {
+      padding: 10px 24px;
+      border-radius: 9999px;
+      font-family: 'Almarai', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tag-blue { background: var(--primary); }
+    .tag-mint { background: var(--mint); }
+    .tag-purple { background: var(--purple); }
+    .tag-orange { background: var(--orange); }
+
+    .main-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .slide-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 72px;
+      font-weight: 800;
+      color: var(--headline);
+      line-height: 1.15;
+    }
+
+    .slide-subtitle {
+      font-family: 'Cairo', sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .slide-description {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 24px;
+      line-height: 1.7;
+      max-width: 800px;
+      color: var(--body);
+    }
+
+    .cta-area {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .pill-button {
+      padding: 20px 56px;
+      border-radius: 9999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.3);
+    }
+
+    .social-proof {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatars {
+      display: flex;
+      flex-direction: row-reverse;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: -16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .proof-text {
+      font-family: 'Almarai', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--mint);
+    }
+
+    .footer-bar {
+      margin-top: auto;
+      padding-top: 40px;
+      border-top: 2px solid rgba(15, 23, 42, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-text {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 16px;
+      color: #94A3B8;
+    }
+
+    .footer-brand {
+      font-family: 'Almarai', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .dot {
+      height: 6px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      transition: all 0.3s;
+    }
+
+    .dot-active {
+      width: 60px;
+      background: var(--primary);
+    }
+
+    .dot-inactive {
+      width: 16px;
+    }
+
+    /* Grid layout for features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .feature-card {
+      background: var(--bg-alt);
+      padding: 40px;
+      border-radius: var(--radius);
+      text-align: center;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .feature-label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--headline);
+    }
+
+    .slide-label {
+      text-align: center;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      color: var(--headline);
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-section">
+    <h1>التاجر الرقمي - Al-Tajer Digital</h1>
+    <p>تصميم الكاروسيل الحديث 2025</p>
+  </div>
+
+  <div class="slides-container">
+
+    <!-- SLIDE 1 -->
+    <div class="slide-block">
+      <div class="slide-label">الشريحة 1: الافتتاحية</div>
+      <div class="slide">
+        <div class="gradient-orb gradient-orb-1"></div>
+        <div class="gradient-orb gradient-orb-2"></div>
+        <div class="slide-content">
+          <div class="slide-header">
+            <div class="logo-block">
+              <div class="logo-icon">ت</div>
+              <span class="logo-text">التاجر الرقمي</span>
+            </div>
+            <div class="tag tag-mint">رؤية 2030</div>
+          </div>
+          <div class="main-body">
+            <h1 class="slide-title">الركائز الاستراتيجية<br>للتحول الرقمي</h1>
+            <p class="slide-subtitle">تحليل البيانات والنمو الاقتصادي</p>
+            <p class="slide-description">حوّل البيانات المعقدة إلى رؤية واضحة خلال دقائق. منصة متكاملة تمنحك القوة لاتخاذ قرارات استثمارية ذكية.</p>
+            <div class="cta-area">
+              <a href="#" class="pill-button">ابدأ الآن</a>
+              <div class="social-proof">
+                <div class="avatars">
+                  <div class="avatar">أ</div>
+                  <div class="avatar">م</div>
+                  <div class="avatar">س</div>
+                </div>
+                <span class="proof-text">يثق بنا +10,000 مستثمر</span>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bar">
+            <span class="footer-text">منصة التاجر الرقمي</span>
+            <span class="footer-brand">al-tajer.digital</span>
+          </div>
+          <div class="pagination">
+            <div class="dot dot-active"></div>
+            <div class="dot dot-inactive"></div>
+            <div class="dot dot-inactive"></div>
+            <div class="dot dot-inactive"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide-block">
+      <div class="slide-label">الشريحة 2: الذكاء الاصطناعي</div>
+      <div class="slide">
+        <div class="gradient-orb gradient-orb-1"></div>
+        <div class="slide-content">
+          <div class="slide-header">
+            <div class="logo-block">
+              <div class="logo-icon">ت</div>
+              <span class="logo-text">التاجر الرقمي</span>
+            </div>
+            <div class="tag tag-purple">ذكاء اصطناعي</div>
+          </div>
+          <div class="main-body">
+            <h1 class="slide-title">من التخمين إلى<br>القرار الذكي</h1>
+            <p class="slide-subtitle">دقة تصل إلى 99.9%</p>
+            <p class="slide-description">نظام رادار ذكي يحلل آلاف الفرص الاستثمارية ويقدم لك أفضل المقترحات المدعومة بالبيانات.</p>
+            <div class="features-grid">
+              <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <span class="feature-label">رؤى عميقة</span>
+              </div>
+              <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <span class="feature-label">سرعة فائقة</span>
+              </div>
+              <div class="feature-card">
+                <span class="feature-icon">🎯</span>
+                <span class="feature-label">دقة متناهية</span>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bar">
+            <span class="footer-text">تحليل البيانات الذكي</span>
+            <span class="footer-brand">al-tajer.digital</span>
+          </div>
+          <div class="pagination">
+            <div class="dot dot-inactive"></div>
+            <div class="dot dot-active"></div>
+            <div class="dot dot-inactive"></div>
+            <div class="dot dot-inactive"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide-block">
+      <div class="slide-label">الشريحة 3: النتائج</div>
+      <div class="slide">
+        <div class="gradient-orb gradient-orb-2"></div>
+        <div class="slide-content">
+          <div class="slide-header">
+            <div class="logo-block">
+              <div class="logo-icon">ت</div>
+              <span class="logo-text">التاجر الرقمي</span>
+            </div>
+            <div class="tag tag-orange">نتائج ملموسة</div>
+          </div>
+          <div class="main-body">
+            <h1 class="slide-title">رؤى قابلة<br>للقياس</h1>
+            <p class="slide-subtitle">نمو مستمر ونتائج ملموسة</p>
+            <p class="slide-description">نحن لا نقدم مجرد بيانات، بل نقدم خارطة طريق واضحة لنمو أعمالك وزيادة أرباحك بشكل مستدام.</p>
+            <div style="background: var(--bg-alt); padding: 40px; border-radius: var(--radius); margin-top: 20px; border: 1px solid rgba(15, 23, 42, 0.05);">
+               <div style="display: flex; justify-content: space-around; text-align: center;">
+                 <div>
+                   <div style="font-size: 64px; font-weight: 800; color: var(--primary); font-family: 'Cairo';">+127%</div>
+                   <div style="font-weight: 700;">نسبة النمو</div>
+                 </div>
+                 <div>
+                   <div style="font-size: 64px; font-weight: 800; color: var(--mint); font-family: 'Cairo';">0.5s</div>
+                   <div style="font-weight: 700;">وقت الاستجابة</div>
+                 </div>
+               </div>
+            </div>
+          </div>
+          <div class="footer-bar">
+            <span class="footer-text">قياس الأداء بدقة</span>
+            <span class="footer-brand">al-tajer.digital</span>
+          </div>
+          <div class="pagination">
+            <div class="dot dot-inactive"></div>
+            <div class="dot dot-inactive"></div>
+            <div class="dot dot-active"></div>
+            <div class="dot dot-inactive"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
+�ة 1: الرئيسية</div>
+    <div class="slide">
+      <div class="gradient-orb gradient-orb-top"></div>
+      <div class="gradient-orb gradient-orb-bottom"></div>
+      
+      <div class="slide-content">
+        <div class="slide-header">
+          <div class="logo-container">
+            <div class="logo-icon">ت</div>
+            <span class="logo-text">التاجر الرقمي</span>
+          </div>
+          <div class="tag tag-green">رؤية 2030</div>
+        </div>
+
+        <div class="main-content">
+          <h1 class="slide-title">الركائز الاستراتيجية<br>للتحول الرقمي</h1>
+          <p class="slide-subtitle">تحليل البيانات والنمو الاقتصادي</p>
+          <p class="slide-description">حوّل البيانات المعقدة إلى رؤية واضحة خلال دقائق. منصة متكاملة تمنحك القوة لاتخاذ قرارات استثمارية ذكية.</p>
+          <button class="cta-button">ابدأ الآن مجاناً</button>
+          
+          <div class="social-proof">
+            <div class="avatars">
+              <div class="avatar avatar-1">أ</div>
+              <div class="avatar avatar-2">م</div>
+              <div class="avatar avatar-3">س</div>
+            </div>
+            <span class="social-text">يثق بنا أكثر من 10,000 مستثمر</span>
+          </div>
+        </div>
+
+        <div class="pagination">
+          <div class="pagination-dot active"></div>
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot inactive"></div>
+        </div>
+
+        <div class="footer-bar">
+          <span class="footer-text">منصة المستثمر</span>
+          <span class="footer-brand">al-investor.com</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Features -->
+    <div class="slide-label">الشريحة 2: الميزات</div>
+    <div class="slide">
+      <div class="gradient-orb gradient-orb-top"></div>
+      <div class="gradient-orb gradient-orb-bottom"></div>
+      
+      <div class="slide-content">
+        <div class="slide-header">
+          <div class="logo-container">
+            <div class="logo-icon">ت</div>
+            <span class="logo-text">التاجر الرقمي</span>
+          </div>
+          <div class="tag tag-purple">ذكاء اصطناعي</div>
+        </div>
+
+        <div class="main-content">
+          <h1 class="slide-title">من التخمين إلى<br>القرار الذكي</h1>
+          <p class="slide-subtitle">دقة تصل إلى 99%</p>
+          <p class="slide-description">نظام رادار ذكي يحلل آلاف الفرص الاستثمارية باستخدام خوارزميات متقدمة</p>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">99%</div>
+              <div class="stat-label">دقة التحليل</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">10K+</div>
+              <div class="stat-label">فرصة محللة</div>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon green">📊</div>
+              <div class="feature-label">تحليل متقدم</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon purple">🤖</div>
+              <div class="feature-label">ذكاء اصطناعي</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon blue">⚡</div>
+              <div class="feature-label">سرعة فائقة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pagination">
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot active"></div>
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot inactive"></div>
+        </div>
+
+        <div class="footer-bar">
+          <span class="footer-text">منصة المستثمر</span>
+          <span class="footer-brand">al-investor.com</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Pricing -->
+    <div class="slide-label">الشريحة 3: الخطط</div>
+    <div class="slide">
+      <div class="gradient-orb gradient-orb-top"></div>
+      <div class="gradient-orb gradient-orb-bottom"></div>
+      
+      <div class="slide-content">
+        <div class="slide-header">
+          <div class="logo-container">
+            <div class="logo-icon">ت</div>
+            <span class="logo-text">التاجر الرقمي</span>
+          </div>
+          <div class="tag tag-orange">خطط مرنة</div>
+        </div>
+
+        <div class="main-content">
+          <h1 class="slide-title">خطط تناسب<br>احتياجاتك</h1>
+          <p class="slide-subtitle">اختر الخطة المثالية لك</p>
+          <p class="slide-description">بدءاً من النسخة المجانية وصولاً إلى الحلول المؤسسية المتقدمة</p>
+          
+          <div class="pricing-grid">
+            <div class="pricing-card">
+              <div class="pricing-name">أساسي</div>
+              <div class="pricing-price">مجاني</div>
+              <ul class="pricing-features">
+                <li>5 تحليلات شهرياً</li>
+                <li>تقارير أساسية</li>
+                <li>دعم عبر البريد</li>
+              </ul>
+            </div>
+            
+            <div class="pricing-card featured">
+              <div class="pricing-name">محترف</div>
+              <div class="pricing-price">$99</div>
+              <ul class="pricing-features">
+                <li>50 تحليل شهرياً</li>
+                <li>تقارير متقدمة</li>
+                <li>دعم ذو أولوية</li>
+                <li>API وصول</li>
+              </ul>
+            </div>
+            
+            <div class="pricing-card">
+              <div class="pricing-name">مؤسسات</div>
+              <div class="pricing-price">$299</div>
+              <ul class="pricing-features">
+                <li>تحليلات غير محدودة</li>
+                <li>حلول مخصصة</li>
+                <li>دعم 24/7</li>
+                <li>تدريب مخصص</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pagination">
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot active"></div>
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot inactive"></div>
+        </div>
+
+        <div class="footer-bar">
+          <span class="footer-text">منصة المستثمر</span>
+          <span class="footer-brand">al-investor.com</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Data/Chart -->
+    <div class="slide-label">الشريحة 4: البيانات</div>
+    <div class="slide">
+      <div class="gradient-orb gradient-orb-top"></div>
+      <div class="gradient-orb gradient-orb-bottom"></div>
+      
+      <div class="slide-content">
+        <div class="slide-header">
+          <div class="logo-container">
+            <div class="logo-icon">ت</div>
+            <span class="logo-text">التاجر الرقمي</span>
+          </div>
+          <div class="tag tag-blue">رؤى قابلة للقياس</div>
+        </div>
+
+        <div class="main-content">
+          <h1 class="slide-title">رؤى قابلة<br>للقياس</h1>
+          <p class="slide-subtitle">نمو مستمر ونتائج ملموسة</p>
+          <p class="slide-description">تابع أداءك واستثماراتك من خلال لوحات بيانات تفاعلية وتقارير شاملة</p>
+          
+          <div class="chart-container">
+            <div class="chart-bars">
+              <div class="chart-bar chart-bar-1"></div>
+              <div class="chart-bar chart-bar-2"></div>
+              <div class="chart-bar chart-bar-3"></div>
+              <div class="chart-bar chart-bar-4"></div>
+              <div class="chart-bar chart-bar-5"></div>
+              <div class="chart-bar chart-bar-6"></div>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon blue">📈</div>
+              <div class="feature-label">+127% نمو</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon green">🎯</div>
+              <div class="feature-label">99% دقة</div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon orange">⚡</div>
+              <div class="feature-label">0.5s سرعة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pagination">
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot active"></div>
+          <div class="pagination-dot inactive"></div>
+        </div>
+
+        <div class="footer-bar">
+          <span class="footer-text">منصة المستثمر</span>
+          <span class="footer-brand">al-investor.com</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Steps -->
+    <div class="slide-label">الشريحة 5: الخطوات</div>
+    <div class="slide">
+      <div class="gradient-orb gradient-orb-top"></div>
+      <div class="gradient-orb gradient-orb-bottom"></div>
+      
+      <div class="slide-content">
+        <div class="slide-header">
+          <div class="logo-container">
+            <div class="logo-icon">ت</div>
+            <span class="logo-text">التاجر الرقمي</span>
+          </div>
+          <div class="tag tag-green">3 خطوات بسيطة</div>
+        </div>
+
+        <div class="main-content">
+          <h1 class="slide-title">رحلة التحول في<br>3 خطوات</h1>
+          <p class="slide-subtitle">ابدأ رحلتك الآن</p>
+          <p class="slide-description">عملية بسيطة ومباشرة للحصول على رؤى استثمارية ذكية</p>
+          
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>تحليل البيانات</h4>
+                <p>نجمع ونحلل بياناتك الاستثمارية باستخدام خوارزميات متقدمة</p>
+              </div>
+            </div>
+            
+            <div class="step-card">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>توليد الرؤى</h4>
+                <p>الذكاء الاصطناعي يستنتج الفرص ويقدم توصيات مدروسة</p>
+              </div>
+            </div>
+            
+            <div class="step-card">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>اتخاذ القرار</h4>
+                <p>اتخذ قرارات استثمارية مدعومة بالبيانات والتحليلات</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="cta-button" style="margin-top: 16px;">ابدأ رحلتك مجاناً</button>
+        </div>
+
+        <div class="pagination">
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot inactive"></div>
+          <div class="pagination-dot active"></div>
+          <div class="pagination-dot inactive"></div>
+        </div>
+
+        <div class="footer-bar">
+          <span class="footer-text">منصة المستثمر</span>
+          <span class="footer-brand">al-investor.com</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Instructions Section -->
+  <div class="instructions">
+    <h2>📋 كيفية الاستخدام في Canva</h2>
+    <ol>
+      <li><strong>افتح المتصفح:</strong> قم بفتح هذا الملف في متصفحك (Chrome/Edge/Safari)</li>
+      <li><strong>لقطات الشاشة:</strong> خذ لقطة شاشة لكل شريحة (استخدم <code>Win + Shift + S</code> أو <code>Cmd + Shift + 4</code>)</li>
+      <li><strong>في Canva:</strong> أنشئ تصميم جديد بحجم <code>1080 × 1080 بكسل</code></li>
+      <li><strong>استيراد:</strong> ارفع لقطات الشاشة كخلفية لكل شريحة</li>
+      <li><strong>أو انسخ العناصر:</strong> يمكنك نسخ كل عنصر (نص، زر، أيقونة) من المتصفح ولصقه في Canva</li>
+      <li><strong>الخطوط:</strong> استخدم خطوط <code>Cairo</code>, <code>Tajawal</code>, أو <code>Almarai</code> من Canva</li>
+      <li><strong>الألوان:</strong> استخدم أكواد الألوان من لوحة الألوان أدناه</li>
+    </ol>
+
+    <h2 style="margin-top: 48px;">🎨 لوحة الألوان</h2>
+    <div class="color-swatches">
+      <div class="swatch">
+        <div class="swatch-color" style="background: #FFFFFF; border: 1px solid #E2E8F0;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">أبيض</div>
+          <div class="swatch-hex">#FFFFFF</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #F8FAFC;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">رمادي فاتح</div>
+          <div class="swatch-hex">#F8FAFC</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #2563EB;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">أزرق كهربائي</div>
+          <div class="swatch-hex">#2563EB</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #0F172A;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">فحمي</div>
+          <div class="swatch-hex">#0F172A</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #4B5563;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">رمادي غامق</div>
+          <div class="swatch-hex">#4B5563</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #10B981;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">أخضر نعناعي</div>
+          <div class="swatch-hex">#10B981</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #A855F7;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">بنفسجي</div>
+          <div class="swatch-hex">#A855F7</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #F97316;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">برتقالي</div>
+          <div class="swatch-hex">#F97316</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -6,25 +6,48 @@ export const INITIAL_STATE: DesignState = {
     {
       id: '1',
       title: 'الركائز الاستراتيجية للتحول الرقمي',
-      subtitle: 'تحليل البيانات والنمو الاقتصادي',
-      description: 'حوّل البيانات المعقدة إلى رؤية واضحة خلال دقائق',
+      subtitle: 'تكنولوجيا المستقبل بين يديك',
+      description: 'نحن نساعدك على تحويل أعمالك التقليدية إلى مؤسسة رقمية ذكية تنافس عالمياً.',
       layout: SlideLayout.MAIN,
-      buttonText: 'ابدأ الآن'
+      buttonText: 'ابدأ رحلتك'
     },
     {
       id: '2',
       title: 'من التخمين إلى القرار الذكي',
-      subtitle: 'دقة تصل إلى 99%',
-      description: 'نظام رادار ذكي يحلل آلاف الفرص الاستثمارية',
+      subtitle: 'دقة تصل إلى 99.9%',
+      description: 'نظام رادار ذكي يحلل آلاف الفرص الاستثمارية باستخدام الذكاء الاصطناعي.',
+      layout: SlideLayout.FEATURES,
+    },
+    {
+      id: '3',
+      title: 'رؤى قابلة للقياس',
+      subtitle: 'نمو مستمر ونتائج ملموسة',
+      description: 'تابع أداءك واستثماراتك من خلال لوحات بيانات تفاعلية وتقارير شاملة.',
+      layout: SlideLayout.FEATURES,
+    },
+    {
+      id: '4',
+      title: 'رحلة التحول في 3 خطوات',
+      subtitle: 'بسيطة، سريعة، وفعالة',
+      description: 'ابدأ بتحليل بياناتك، ثم توليد الرؤى، وأخيراً اتخاذ القرار المدعوم بالأرقام.',
       layout: SlideLayout.FEATURES,
     }
   ],
   currentSlideIndex: 0,
   customCSS: '',
-  theme: 'emerald'
+  theme: 'al-tajer'
 };
 
 export const THEMES = {
+  'al-tajer': {
+    name: 'التاجر الرقمي',
+    primary: '#2563EB',
+    bg: '#FFFFFF',
+    text: '#0F172A',
+    accent: '#4B5563',
+    gradient: 'linear-gradient(135deg, #2563EB 0%, #7C3AED 100%)',
+    secondary: '#F8FAFC'
+  },
   emerald: {
     name: 'زمرد',
     primary: '#10b981',

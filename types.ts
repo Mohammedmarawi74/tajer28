@@ -23,5 +23,5 @@ export interface DesignState {
   currentSlideIndex: number;
   logo?: string;
   customCSS: string;
-  theme: 'emerald' | 'blue' | 'gold' | 'minimal';
+  theme: 'al-tajer' | 'emerald' | 'midnight' | 'sunset' | 'rose' | 'cyan' | 'amber' | 'forest' | 'crimson' | 'royal' | 'arctic' | 'magma' | 'nebula' | 'gold' | 'silver' | 'minimal';
 }

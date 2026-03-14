@@ -1,0 +1,15 @@
+<svg width="320" height="8" viewBox="0 0 320 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pagination Slide 2 -->
+  <rect width="16" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="28" width="56" height="8" rx="4" fill="url(#paginationActive2)"/>
+  <rect x="96" width="16" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="124" width="16" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="152" width="16" height="8" rx="4" fill="#E2E8F0"/>
+  
+  <defs>
+    <linearGradient id="paginationActive2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#2563EB"/>
+      <stop offset="100%" style="stop-color:#7C3AED"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al-Tajer Digital - Carousel Mockup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@300;400;500&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: #F8FAFC;
+      padding: 48px;
+      direction: rtl;
+    }
+
+    .mockup-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .mockup-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .mockup-header h1 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 16px;
+    }
+
+    .mockup-header p {
+      font-size: 18px;
+      color: #4B5563;
+    }
+
+    .slides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 48px;
+      margin-bottom: 64px;
+    }
+
+    /* Slide Container */
+    .slide {
+      background: #FFFFFF;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(37, 99, 235, 0.08);
+      position: relative;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 48px;
+    }
+
+    /* Background Gradient */
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(124, 58, 237, 0.05) 100%);
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .slide::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, rgba(5, 150, 105, 0.04) 100%);
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    /* Header */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .slide-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slide-logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-family: 'Almarai', sans-serif;
+      font-size: 20px;
+    }
+
+    .slide-logo-text {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #0F172A;
+    }
+
+    .slide-tag {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      font-family: 'Almarai', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .slide-tag.purple {
+      background: linear-gradient(135deg, #A855F7 0%, #9333EA 100%);
+    }
+
+    .slide-tag.orange {
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+    }
+
+    .slide-tag.blue {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    }
+
+    /* Content */
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .slide-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .slide-subtitle {
+      font-family: 'Cairo', sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: #2563EB;
+      margin-bottom: 24px;
+    }
+
+    .slide-description {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 17px;
+      color: #4B5563;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    /* Button */
+    .slide-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      color: white;
+      padding: 16px 40px;
+      border-radius: 9999px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.24);
+      transition: all 0.3s ease;
+      width: fit-content;
+      margin-bottom: 32px;
+    }
+
+    .slide-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.32);
+    }
+
+    .slide-button.secondary {
+      background: #F8FAFC;
+      color: #2563EB;
+      border: 2px solid #2563EB;
+      box-shadow: none;
+    }
+
+    /* Social Proof */
+    .slide-social-proof {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .social-avatars {
+      display: flex;
+      gap: -12px;
+    }
+
+    .social-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid white;
+      background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      font-family: 'Almarai', sans-serif;
+    }
+
+    .social-text {
+      font-family: 'Almarai', sans-serif;
+      font-size: 13px;
+      color: #10B981;
+      font-weight: 700;
+    }
+
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .feature-item {
+      background: #F8FAFC;
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .feature-label {
+      font-family: 'Almarai', sans-serif;
+      font-size: 13px;
+      color: #4B5563;
+      font-weight: 700;
+    }
+
+    /* Stats */
+    .stats-container {
+      display: flex;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .stat-item {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(124, 58, 237, 0.05) 100%);
+      padding: 24px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'Cairo', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #2563EB;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 14px;
+      color: #4B5563;
+    }
+
+    /* Steps */
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 20px;
+      background: #F8FAFC;
+      border-radius: 20px;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .step-content p {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 14px;
+      color: #4B5563;
+      line-height: 1.6;
+    }
+
+    /* Pagination */
+    .slide-pagination {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 32px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .pagination-dot {
+      height: 3px;
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+    }
+
+    .pagination-dot.active {
+      width: 40px;
+      background: linear-gradient(90deg, #2563EB 0%, #7C3AED 100%);
+    }
+
+    .pagination-dot.inactive {
+      width: 12px;
+      background: #E2E8F0;
+    }
+
+    .pagination-dot.inactive:hover {
+      background: #CBD5E1;
+      width: 16px;
+    }
+
+    /* Footer Bar */
+    .slide-footer-bar {
+      position: absolute;
+      bottom: 24px;
+      left: 48px;
+      right: 48px;
+      display: flex;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(37, 99, 235, 0.12);
+      z-index: 10;
+    }
+
+    .footer-text {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 12px;
+      color: #94A3B8;
+      font-weight: 300;
+    }
+
+    /* Slide Labels */
+    .slide-label {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+      background: white;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* Pricing Cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .pricing-card {
+      background: white;
+      border: 2px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .pricing-card.featured {
+      border-color: #2563EB;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.04) 0%, rgba(124, 58, 237, 0.04) 100%);
+      transform: scale(1.05);
+    }
+
+    .pricing-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 12px;
+    }
+
+    .pricing-price {
+      font-family: 'Cairo', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #2563EB;
+      margin-bottom: 16px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      text-align: right;
+    }
+
+    .pricing-features li {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13px;
+      color: #4B5563;
+      padding: 8px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+
+    .pricing-features li::before {
+      content: '✓';
+      color: #10B981;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+
+    /* Chart Placeholder */
+    .chart-placeholder {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(16, 185, 129, 0.06) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 120px;
+    }
+
+    .chart-bar {
+      width: 32px;
+      background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+      border-radius: 8px 8px 0 0;
+      transition: height 0.5s ease;
+    }
+
+    .chart-bar:nth-child(2) {
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+    }
+
+    .chart-bar:nth-child(4) {
+      background: linear-gradient(180deg, #A855F7 0%, #9333EA 100%);
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .slides-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      body {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mockup-container">
+    <!-- Header -->
+    <div class="mockup-header">
+      <h1>التاجر الرقمي - Al-Tajer Digital</h1>
+      <p>دليل تصميم الكاروسيل الحديث | Modern Carousel Design Guide</p>
+    </div>
+
+    <!-- Slides Grid -->
+    <div class="slides-grid">
+      
+      <!-- Slide 1: Hero -->
+      <div class="slide-wrapper" style="position: relative;">
+        <div class="slide-label">الشريحة 1: الرئيسية</div>
+        <div class="slide">
+          <div class="slide-header">
+            <div class="slide-logo">
+              <div class="slide-logo-icon">ت</div>
+              <span class="slide-logo-text">التاجر الرقمي</span>
+            </div>
+            <div class="slide-tag">رؤية 2030</div>
+          </div>
+          
+          <div class="slide-content">
+            <h2 class="slide-title">الركائز الاستراتيجية<br>للتحول الرقمي</h2>
+            <p class="slide-subtitle">تحليل البيانات والنمو الاقتصادي</p>
+            <p class="slide-description">حوّل البيانات المعقدة إلى رؤية واضحة خلال دقائق. منصة متكاملة تمنحك القوة لاتخاذ قرارات استثمارية ذكية.</p>
+            <button class="slide-button">ابدأ الآن مجاناً</button>
+            
+            <div class="slide-social-proof">
+              <div class="social-avatars">
+                <div class="social-avatar">أ</div>
+                <div class="social-avatar">م</div>
+                <div class="social-avatar">س</div>
+              </div>
+              <span class="social-text">يثق بنا أكثر من 10,000 مستثمر</span>
+            </div>
+          </div>
+          
+          <div class="slide-pagination">
+            <div class="pagination-dot active"></div>
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot inactive"></div>
+          </div>
+          
+          <div class="slide-footer-bar">
+            <span class="footer-text">منصة المستثمر</span>
+            <span class="footer-text">al-investor.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Features -->
+      <div class="slide-wrapper" style="position: relative;">
+        <div class="slide-label">الشريحة 2: الميزات</div>
+        <div class="slide">
+          <div class="slide-header">
+            <div class="slide-logo">
+              <div class="slide-logo-icon">ت</div>
+              <span class="slide-logo-text">التاجر الرقمي</span>
+            </div>
+            <div class="slide-tag purple">ذكاء اصطناعي</div>
+          </div>
+          
+          <div class="slide-content">
+            <h2 class="slide-title">من التخمين إلى<br>القرار الذكي</h2>
+            <p class="slide-subtitle">دقة تصل إلى 99%</p>
+            <p class="slide-description">نظام رادار ذكي يحلل آلاف الفرص الاستثمارية باستخدام خوارزميات متقدمة</p>
+            
+            <div class="stats-container">
+              <div class="stat-item">
+                <div class="stat-value">99%</div>
+                <div class="stat-label">دقة التحليل</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">10K+</div>
+                <div class="stat-label">فرصة محللة</div>
+              </div>
+            </div>
+            
+            <div class="feature-grid">
+              <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <div class="feature-label">تحليل متقدم</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">🤖</div>
+                <div class="feature-label">ذكاء اصطناعي</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-label">سرعة فائقة</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="slide-pagination">
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot active"></div>
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot inactive"></div>
+          </div>
+          
+          <div class="slide-footer-bar">
+            <span class="footer-text">منصة المستثمر</span>
+            <span class="footer-text">al-investor.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Pricing -->
+      <div class="slide-wrapper" style="position: relative;">
+        <div class="slide-label">الشريحة 3: الخطط</div>
+        <div class="slide">
+          <div class="slide-header">
+            <div class="slide-logo">
+              <div class="slide-logo-icon">ت</div>
+              <span class="slide-logo-text">التاجر الرقمي</span>
+            </div>
+            <div class="slide-tag orange">خطط مرنة</div>
+          </div>
+          
+          <div class="slide-content">
+            <h2 class="slide-title">خطط تناسب<br>احتياجاتك</h2>
+            <p class="slide-subtitle">اختر الخطة المثالية لك</p>
+            <p class="slide-description">بدءاً من النسخة المجانية وصولاً إلى الحلول المؤسسية المتقدمة</p>
+            
+            <div class="pricing-grid">
+              <div class="pricing-card">
+                <div class="pricing-name">أساسي</div>
+                <div class="pricing-price">مجاني</div>
+                <ul class="pricing-features">
+                  <li>5 تحليلات شهرياً</li>
+                  <li>تقارير أساسية</li>
+                  <li>دعم عبر البريد</li>
+                </ul>
+              </div>
+              
+              <div class="pricing-card featured">
+                <div class="pricing-name">محترف</div>
+                <div class="pricing-price">99$</div>
+                <ul class="pricing-features">
+                  <li>50 تحليل شهرياً</li>
+                  <li>تقارير متقدمة</li>
+                  <li>دعم ذو أولوية</li>
+                  <li>API وصول</li>
+                </ul>
+              </div>
+              
+              <div class="pricing-card">
+                <div class="pricing-name">مؤسسات</div>
+                <div class="pricing-price">299$</div>
+                <ul class="pricing-features">
+                  <li>تحليلات غير محدودة</li>
+                  <li>حلول مخصصة</li>
+                  <li>دعم 24/7</li>
+                  <li>تدريب مخصص</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <div class="slide-pagination">
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot active"></div>
+            <div class="pagination-dot inactive"></div>
+          </div>
+          
+          <div class="slide-footer-bar">
+            <span class="footer-text">منصة المستثمر</span>
+            <span class="footer-text">al-investor.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Data/Chart -->
+      <div class="slide-wrapper" style="position: relative;">
+        <div class="slide-label">الشريحة 4: البيانات</div>
+        <div class="slide">
+          <div class="slide-header">
+            <div class="slide-logo">
+              <div class="slide-logo-icon">ت</div>
+              <span class="slide-logo-text">التاجر الرقمي</span>
+            </div>
+            <div class="slide-tag blue">رؤى قابلة للقياس</div>
+          </div>
+          
+          <div class="slide-content">
+            <h2 class="slide-title">رؤى قابلة<br>للقياس</h2>
+            <p class="slide-subtitle">نمو مستمر ونتائج ملموسة</p>
+            <p class="slide-description">تابع أداءك واستثماراتك من خلال لوحات بيانات تفاعلية وتقارير شاملة</p>
+            
+            <div class="chart-placeholder">
+              <div class="chart-bars">
+                <div class="chart-bar" style="height: 60px;"></div>
+                <div class="chart-bar" style="height: 90px;"></div>
+                <div class="chart-bar" style="height: 75px;"></div>
+                <div class="chart-bar" style="height: 110px;"></div>
+                <div class="chart-bar" style="height: 95px;"></div>
+                <div class="chart-bar" style="height: 130px;"></div>
+              </div>
+            </div>
+            
+            <div class="feature-grid">
+              <div class="feature-item">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);">📈</div>
+                <div class="feature-label">+127% نمو</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">🎯</div>
+                <div class="feature-label">99% دقة</div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);">⚡</div>
+                <div class="feature-label">0.5s سرعة</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="slide-pagination">
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot active"></div>
+          </div>
+          
+          <div class="slide-footer-bar">
+            <span class="footer-text">منصة المستثمر</span>
+            <span class="footer-text">al-investor.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Steps -->
+      <div class="slide-wrapper" style="position: relative;">
+        <div class="slide-label">الشريحة 5: الخطوات</div>
+        <div class="slide">
+          <div class="slide-header">
+            <div class="slide-logo">
+              <div class="slide-logo-icon">ت</div>
+              <span class="slide-logo-text">التاجر الرقمي</span>
+            </div>
+            <div class="slide-tag">3 خطوات بسيطة</div>
+          </div>
+          
+          <div class="slide-content">
+            <h2 class="slide-title">رحلة التحول في<br>3 خطوات</h2>
+            <p class="slide-subtitle">ابدأ رحلتك الآن</p>
+            <p class="slide-description">عملية بسيطة ومباشرة للحصول على رؤى استثمارية ذكية</p>
+            
+            <div class="steps-container">
+              <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <h4>تحليل البيانات</h4>
+                  <p>نجمع ونحلل بياناتك الاستثمارية باستخدام خوارزميات متقدمة</p>
+                </div>
+              </div>
+              
+              <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <h4>توليد الرؤى</h4>
+                  <p>الذكاء الاصطناعي يستنتج الفرص ويقدم توصيات مدروسة</p>
+                </div>
+              </div>
+              
+              <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <h4>اتخاذ القرار</h4>
+                  <p>اتخذ قرارات استثمارية مدعومة بالبيانات والتحليلات</p>
+                </div>
+              </div>
+            </div>
+            
+            <button class="slide-button" style="margin-top: 24px;">ابدأ رحلتك مجاناً</button>
+          </div>
+          
+          <div class="slide-pagination">
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot inactive"></div>
+            <div class="pagination-dot active"></div>
+          </div>
+          
+          <div class="slide-footer-bar">
+            <span class="footer-text">منصة المستثمر</span>
+            <span class="footer-text">al-investor.com</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Color Palette Reference -->
+    <div style="background: white; border-radius: 32px; padding: 48px; margin-top: 64px; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);">
+      <h3 style="font-family: 'Cairo', sans-serif; font-size: 28px; font-weight: 700; color: #0F172A; margin-bottom: 32px;">لوحة الألوان المرجعية</h3>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;">
+        <div>
+          <div style="width: 100%; height: 100px; background: #FFFFFF; border: 2px solid #E2E8F0; border-radius: 16px; margin-bottom: 12px;"></div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #4B5563;">أبيض - #FFFFFF</div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 12px; color: #94A3B8;">الخلفية الأساسية</div>
+        </div>
+        
+        <div>
+          <div style="width: 100%; height: 100px; background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 16px; margin-bottom: 12px;"></div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #4B5563;">رمادي فاتح - #F8FAFC</div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 12px; color: #94A3B8;">خلفية بديلة</div>
+        </div>
+        
+        <div>
+          <div style="width: 100%; height: 100px; background: #2563EB; border-radius: 16px; margin-bottom: 12px;"></div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #4B5563;">أزرق كهربائي - #2563EB</div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 12px; color: #94A3B8;">اللون الأساسي</div>
+        </div>
+        
+        <div>
+          <div style="width: 100%; height: 100px; background: #0F172A; border-radius: 16px; margin-bottom: 12px;"></div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #4B5563;">فحمي - #0F172A</div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 12px; color: #94A3B8;">العناوين</div>
+        </div>
+        
+        <div>
+          <div style="width: 100%; height: 100px; background: #4B5563; border-radius: 16px; margin-bottom: 12px;"></div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #4B5563;">رمادي غامق - #4B5563</div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 12px; color: #94A3B8;">النص الأساسي</div>
+        </div>
+        
+        <div>
+          <div style="width: 100%; height: 100px; background: #10B981; border-radius: 16px; margin-bottom: 12px;"></div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #4B5563;">أخضر نعناعي - #10B981</div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 12px; color: #94A3B8;">العلامات والنجاح</div>
+        </div>
+        
+        <div>
+          <div style="width: 100%; height: 100px; background: #A855F7; border-radius: 16px; margin-bottom: 12px;"></div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #4B5563;">بنفسجي ناعم - #A855F7</div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 12px; color: #94A3B8;">الميزات المميزة</div>
+        </div>
+        
+        <div>
+          <div style="width: 100%; height: 100px; background: #F97316; border-radius: 16px; margin-bottom: 12px;"></div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #4B5563;">برتقالي - #F97316</div>
+          <div style="font-family: 'Tajawal', sans-serif; font-size: 12px; color: #94A3B8;">التنبيهات</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typography Reference -->
+    <div style="background: white; border-radius: 32px; padding: 48px; margin-top: 48px; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);">
+      <h3 style="font-family: 'Cairo', sans-serif; font-size: 28px; font-weight: 700; color: #0F172A; margin-bottom: 32px;">الخطوط المرجعية</h3>
+      
+      <div style="margin-bottom: 32px;">
+        <div style="font-family: 'Cairo', sans-serif; font-size: 56px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">العنوان الرئيسي - Cairo Bold 56px</div>
+        <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #94A3B8;">يستخدم للعناوين الرئيسية في الشرائح</div>
+      </div>
+      
+      <div style="margin-bottom: 32px;">
+        <div style="font-family: 'Cairo', sans-serif; font-size: 28px; font-weight: 600; color: #2563EB; margin-bottom: 8px;">العنوان الفرعي - Cairo SemiBold 28px</div>
+        <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #94A3B8;">يستخدم للعناوين الفرعية والإبرازات</div>
+      </div>
+      
+      <div style="margin-bottom: 32px;">
+        <div style="font-family: 'Tajawal', sans-serif; font-size: 18px; color: #4B5563; line-height: 1.7; margin-bottom: 8px;">النص الأساسي - Tajawal Regular 18px - هذا مثال على النص الأساسي المستخدم في وصف المحتوى. يجب أن يكون مقروءاً بوضوح مع تباعد أسطر مناسب.</div>
+        <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #94A3B8;">يستخدم للنصوص الوصفية والمحتوى الأساسي</div>
+      </div>
+      
+      <div style="margin-bottom: 32px;">
+        <div style="font-family: 'Almarai', sans-serif; font-size: 14px; color: #FFFFFF; background: #2563EB; padding: 8px 20px; border-radius: 9999px; display: inline-block; margin-bottom: 8px;">العلامات - Almarai Medium 14px</div>
+        <div style="font-family: 'Tajawal', sans-serif; font-size: 14px; color: #94A3B8;">يستخدم للعلامات والتصنيفات</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

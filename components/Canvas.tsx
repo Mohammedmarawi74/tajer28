@@ -71,12 +71,15 @@ const Canvas: React.FC<CanvasProps> = ({ state, setState }) => {
                 <img src={state.logo} alt="Logo" className="canvas-logo" />
               ) : (
                 <div className="canvas-logo-placeholder">
-                  <div className="canvas-logo-icon">
-                    <div className="canvas-logo-dot" />
+                  <div className="canvas-logo-icon" style={{ background: theme.gradient }}>
+                    <div className="canvas-logo-text-inner" style={{ color: '#fff', transform: 'rotate(0deg)', fontSize: '24px', fontWeight: 800 }}>ت</div>
                   </div>
-                  <span className="canvas-logo-text">RADAR AL-MUSTATHMIR</span>
+                  <span className="canvas-logo-text" style={{ color: theme.text, fontSize: '20px' }}>التاجر الرقمي</span>
                 </div>
               )}
+              <div className="canvas-badge" style={{ backgroundColor: theme.primary, color: '#fff' }}>
+                رؤية 2030
+              </div>
             </div>
 
             {/* Main Content */}
@@ -88,7 +91,7 @@ const Canvas: React.FC<CanvasProps> = ({ state, setState }) => {
               >
                 <h1
                   className="canvas-title"
-                  style={{ color: theme.text }}
+                  style={{ color: theme.text, fontFamily: "'Cairo', sans-serif" }}
                 >
                   {currentSlide.title}
                 </h1>
@@ -99,36 +102,44 @@ const Canvas: React.FC<CanvasProps> = ({ state, setState }) => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.5 }}
               >
-                <p className="canvas-subtitle">
+                <p className="canvas-subtitle" style={{ color: theme.primary, fontFamily: "'Cairo', sans-serif" }}>
                   {currentSlide.subtitle}
                 </p>
               </motion.div>
 
               <motion.div
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 0.6 }}
+                animate={{ opacity: 1 }}
                 transition={{ delay: 0.6, duration: 0.8 }}
               >
-                <p className="canvas-description">
+                <p className="canvas-description" style={{ color: theme.accent, fontFamily: "'Tajawal', sans-serif" }}>
                   {currentSlide.description}
                 </p>
               </motion.div>
 
-              {currentSlide.layout === SlideLayout.MAIN && (
+              {(currentSlide.layout === SlideLayout.MAIN || currentSlide.layout === SlideLayout.FEATURES) && (
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.8 }}
-                  className="canvas-social-proof"
+                  className="canvas-cta-section"
                 >
-                   <div className="social-proof-wrapper">
-                     <div className="social-proof-avatars rtl-space-x-reverse">
-                        {[1,2,3].map(i => (
-                          <img key={i} src={`https://picsum.photos/seed/${i}/40/40`} className="social-proof-avatar" />
-                        ))}
-                     </div>
-                     <span className="social-proof-text">يثق بنا أكثر من 10,000 مستثمر</span>
-                   </div>
+                  {currentSlide.buttonText && (
+                    <button className="canvas-pill-button" style={{ background: theme.primary }}>
+                      {currentSlide.buttonText}
+                    </button>
+                  )}
+                  
+                  <div className="social-proof-wrapper">
+                    <div className="social-proof-avatars rtl-space-x-reverse">
+                      {[1,2,3].map(i => (
+                        <div key={i} className="social-proof-avatar-placeholder" style={{ background: theme.primary + (i*20).toString(16) }}>
+                           {i === 1 ? 'أ' : i === 2 ? 'م' : 'س'}
+                        </div>
+                      ))}
+                    </div>
+                    <span className="social-proof-text" style={{ color: '#10B981', fontWeight: 700 }}>يثق بنا أكثر من 10,000 مستخدم</span>
+                  </div>
                 </motion.div>
               )}
             </div>
@@ -140,15 +151,16 @@ const Canvas: React.FC<CanvasProps> = ({ state, setState }) => {
                    <div
                     key={idx}
                     className={`pagination-dot ${idx === state.currentSlideIndex ? 'pagination-dot--active' : 'pagination-dot--inactive'}`}
+                    style={{ backgroundColor: idx === state.currentSlideIndex ? theme.primary : '#E2E8F0' }}
                    />
                  ))}
                </div>
             </div>
 
             {/* Bottom Footer Bar */}
-            <div className="canvas-footer-bar">
-              <div className="footer-text-right">منصة المستثمر</div>
-              <div className="footer-text-left">al_investor.com</div>
+            <div className="canvas-footer-bar" style={{ borderTop: `1px solid ${theme.primary}20`, background: 'transparent' }}>
+              <div className="footer-text-right" style={{ color: theme.accent }}>التاجر الرقمي</div>
+              <div className="footer-text-left" style={{ color: theme.primary }}>al-tajer.digital</div>
             </div>
           </motion.div>
         </AnimatePresence>

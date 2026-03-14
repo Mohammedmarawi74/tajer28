@@ -37,7 +37,7 @@ const App: React.FC = () => {
           useCORS: true
         });
         const link = document.createElement('a');
-        link.download = `radar-carousel-slide-${state.currentSlideIndex + 1}.png`;
+        link.download = `al-tajer-carousel-slide-${state.currentSlideIndex + 1}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       }
@@ -55,11 +55,11 @@ const App: React.FC = () => {
         <div className="header-brand">
           <div className="brand-logo">
             <div className="brand-logo-icon">
-              <div className="brand-logo-text">R</div>
+              <div className="brand-logo-text">ت</div>
             </div>
             <div className="brand-title-wrapper">
-              <h1 className="brand-title">رادار المصمم</h1>
-              <span className="brand-subtitle">Radar Al-Mustathmir</span>
+              <h1 className="brand-title">التاجر الرقمي</h1>
+              <span className="brand-subtitle">Al-Tajer Digital</span>
             </div>
           </div>
 
