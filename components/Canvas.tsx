@@ -91,7 +91,7 @@ const Canvas: React.FC<CanvasProps> = ({ state, setState }) => {
               >
                 <h1
                   className="canvas-title"
-                  style={{ color: theme.text, fontFamily: "'Cairo', sans-serif" }}
+                  style={{ color: theme.text, fontFamily: "'IBM Plex Sans Arabic', sans-serif" }}
                 >
                   {currentSlide.title}
                 </h1>
@@ -102,7 +102,7 @@ const Canvas: React.FC<CanvasProps> = ({ state, setState }) => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.5 }}
               >
-                <p className="canvas-subtitle" style={{ color: theme.primary, fontFamily: "'Cairo', sans-serif" }}>
+                <p className="canvas-subtitle" style={{ color: theme.primary, fontFamily: "'IBM Plex Sans Arabic', sans-serif" }}>
                   {currentSlide.subtitle}
                 </p>
               </motion.div>
@@ -112,7 +112,7 @@ const Canvas: React.FC<CanvasProps> = ({ state, setState }) => {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6, duration: 0.8 }}
               >
-                <p className="canvas-description" style={{ color: theme.accent, fontFamily: "'Tajawal', sans-serif" }}>
+                <p className="canvas-description" style={{ color: theme.accent, fontFamily: "'IBM Plex Sans Arabic', sans-serif" }}>
                   {currentSlide.description}
                 </p>
               </motion.div>
@@ -158,9 +158,9 @@ const Canvas: React.FC<CanvasProps> = ({ state, setState }) => {
             </div>
 
             {/* Bottom Footer Bar */}
-            <div className="canvas-footer-bar" style={{ borderTop: `1px solid ${theme.primary}20`, background: 'transparent' }}>
-              <div className="footer-text-right" style={{ color: theme.accent }}>التاجر الرقمي</div>
-              <div className="footer-text-left" style={{ color: theme.primary }}>al-tajer.digital</div>
+            <div className="canvas-footer-bar">
+              <div className="footer-text-right">التاجر الرقمي</div>
+              <div className="footer-text-left">dtajer.com</div>
             </div>
           </motion.div>
         </AnimatePresence>

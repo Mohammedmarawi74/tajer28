@@ -1,6 +1,6 @@
-
-import React, { useState, useCallback } from 'react';
-import { Download, ChevronRight, Eye, Settings2, Image as ImageIcon } from 'lucide-react';
+import React, { useState } from 'react';
+import * as htmlToImage from 'html-to-image';
+import { Download, Eye, Image as ImageIcon } from 'lucide-react';
 import Sidebar from './components/Sidebar';
 import Canvas from './components/Canvas';
 import { INITIAL_STATE } from './constants';
@@ -24,25 +24,33 @@ const App: React.FC = () => {
   };
 
   const handleExport = async () => {
+    if (isExporting) return;
     setIsExporting(true);
-    // Dynamic import for html2canvas
+    
     try {
-      const html2canvas = (await import('html2canvas')).default;
       const element = document.getElementById('capture-area');
-      if (element) {
-        const canvas = await html2canvas(element, {
-          scale: 3, // High resolution
-          backgroundColor: null,
-          logging: false,
-          useCORS: true
-        });
-        const link = document.createElement('a');
-        link.download = `al-tajer-carousel-slide-${state.currentSlideIndex + 1}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
+      if (!element) {
+        console.error('Capture area not found');
+        return;
       }
+
+      const dataUrl = await htmlToImage.toPng(element, {
+        quality: 1,
+        pixelRatio: 3,
+        skipFonts: false,
+        cacheBust: true,
+      });
+
+      const link = document.createElement('a');
+      link.download = `dtajer-carousel-slide-${state.currentSlideIndex + 1}.png`;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
     } catch (err) {
-      console.error('Export failed', err);
+      console.error('Export failed:', err);
+      alert('حدث خطأ أثناء تصدير الصورة، يرجى المحاولة مرة أخرى.');
     } finally {
       setIsExporting(false);
     }
@@ -81,7 +89,7 @@ const App: React.FC = () => {
             className="btn-export"
           >
             <Download size={16} />
-            {isExporting ? 'جاري التصدير...' : 'تصدير الصور'}
+            {isExporting ? 'جاري التحميل...' : 'تحميل الصورة'}
           </button>
         </div>
       </header>
